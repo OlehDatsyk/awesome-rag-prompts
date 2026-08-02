@@ -91,7 +91,7 @@ Trade-offs:
 - **Too large** -> chunks contain irrelevant content, diluting the signal for the retriever and wasting context window space.
 - **Overlap** helps preserve continuity across chunk boundaries but increases storage and redundancy.
 
-A good default starting point for prose: 300–800 tokens per chunk with 10–20% overlap, adjusted per document type (see per-domain prompt files in this repo for tuned recommendations).
+A good default starting point for prose: 300-800 tokens per chunk with 10-20% overlap, adjusted per document type (see per-domain prompt files in this repo for tuned recommendations).
 
 ## Vector Databases
 
@@ -149,7 +149,7 @@ Mitigations include explicit "answer only from context" instructions, requiring 
 
 ## Ranking
 
-Ranking (or re-ranking) is a second-stage step that reorders an initial set of retrieved candidates using a more precise (and usually more expensive) relevance model, such as a cross-encoder. Vector search (bi-encoder) is fast but approximate; a cross-encoder re-ranker jointly encodes the query and each candidate to produce a more accurate relevance score. Typical pipeline: retrieve top 50–100 candidates cheaply via vector search, then re-rank down to the top 5–10 for the prompt.
+Ranking (or re-ranking) is a second-stage step that reorders an initial set of retrieved candidates using a more precise (and usually more expensive) relevance model, such as a cross-encoder. Vector search (bi-encoder) is fast but approximate; a cross-encoder re-ranker jointly encodes the query and each candidate to produce a more accurate relevance score. Typical pipeline: retrieve top 50-100 candidates cheaply via vector search, then re-rank down to the top 5-10 for the prompt.
 
 ## Hybrid Search
 
@@ -192,22 +192,22 @@ Metadata is structured information attached to each chunk beyond the raw text - 
 
 ```
 awesome-rag-prompts/
-├── README.md                  # This file
-├── pdf/                       # Prompts for summarizing and querying PDFs
-├── research/                  # Prompts for research paper analysis
-├── books/                     # Prompts for long-form book summarization/QA
-├── documentation/             # Internal documentation prompts
-├── knowledge-base/            # Company knowledge base + customer support prompts
-├── contracts/                 # Contract review and extraction prompts
-├── financial/                 # Financial report analysis prompts
-├── medical/                   # Medical paper analysis prompts
-├── legal/                     # Legal document prompts
-├── education/                 # Educational content Q&A / tutoring prompts
-├── code/                      # Programming documentation prompts
-├── embeddings/                # Embedding strategy guides
-├── vector-search/             # Vector search & hybrid search guides
-├── prompt-patterns/           # Reusable, domain-agnostic prompt templates
-└── examples/                  # End-to-end worked examples
+├── README.md # This file
+├── pdf/ # Prompts for summarizing and querying PDFs
+├── research/ # Prompts for research paper analysis
+├── books/ # Prompts for long-form book summarization/QA
+├── documentation/ # Internal documentation prompts
+├── knowledge-base/ # Company knowledge base + customer support prompts
+├── contracts/ # Contract review and extraction prompts
+├── financial/ # Financial report analysis prompts
+├── medical/ # Medical paper analysis prompts
+├── legal/ # Legal document prompts
+├── education/ # Educational content Q&A / tutoring prompts
+├── code/ # Programming documentation prompts
+├── embeddings/ # Embedding strategy guides
+├── vector-search/ # Vector search & hybrid search guides
+├── prompt-patterns/ # Reusable, domain-agnostic prompt templates
+└── examples/ # End-to-end worked examples
 ```
 
 ## How to Use These Prompts
