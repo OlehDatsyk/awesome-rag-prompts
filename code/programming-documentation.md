@@ -6,10 +6,10 @@ RAG over API references, SDK docs, codebases, and technical documentation to pow
 
 ## Recommended Retrieval Setup
 
-- **Chunking**: Split by function/class/endpoint definition — one chunk per API method or one chunk per code function, including its docstring/description and a usage example, kept intact. For prose guides, split by heading, 300–500 tokens.
-- **Top-K**: 4–8 chunks. Precision matters a lot here — irrelevant API signatures are actively harmful (they get copied into code).
-- **Metadata**: `library_name`, `version`, `module_path`, `symbol_name` (function/class name), `doc_type` (API reference/guide/changelog), `language`. **Version is critical** — API surfaces change between versions and mixing versions produces broken code suggestions.
-- **Ranking**: Hybrid search is important — exact symbol names, parameter names, and error strings are exact-match tokens that dense retrieval frequently misses (e.g., `useEffect` vs. `useState` are semantically close but functionally distinct).
+- **Chunking**: Split by function/class/endpoint definition - one chunk per API method or one chunk per code function, including its docstring/description and a usage example, kept intact. For prose guides, split by heading, 300-500 tokens.
+- **Top-K**: 4-8 chunks. Precision matters a lot here - irrelevant API signatures are actively harmful (they get copied into code).
+- **Metadata**: `library_name`, `version`, `module_path`, `symbol_name` (function/class name), `doc_type` (API reference/guide/changelog), `language`. **Version is critical** - API surfaces change between versions and mixing versions produces broken code suggestions.
+- **Ranking**: Hybrid search is important - exact symbol names, parameter names, and error strings are exact-match tokens that dense retrieval frequently misses (e.g., `useEffect` vs. `useState` are semantically close but functionally distinct).
 
 ## System Prompt
 
@@ -56,6 +56,6 @@ Answer with:
 
 ## Notes
 
-- **Version pinning is the single highest-leverage metadata field** for this domain — retrieval that ignores version will confidently generate code for the wrong API surface.
+- **Version pinning is the single highest-leverage metadata field** for this domain - retrieval that ignores version will confidently generate code for the wrong API surface.
 - For monorepo/internal-codebase RAG, chunk by function/class with the docstring attached, and index call-sites separately if you want the assistant to show real usage examples rather than only signatures.
 - Consider a lightweight validation step (e.g., checking that referenced symbols actually exist in the retrieved excerpts) before returning generated code, given how costly a hallucinated API call is for a developer.

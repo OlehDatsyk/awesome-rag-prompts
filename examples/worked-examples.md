@@ -36,7 +36,7 @@ Sources: Payments Deploy Runbook (updated 2026-05-02), Incident Response
 Guide (updated 2025-11-14)
 ```
 
-**Why it works**: the exact command is reproduced verbatim (Pattern 2 — grounded with citations), and the cross-cutting incident-response requirement was surfaced only because retrieval pulled from two different documents rather than relying on one.
+**Why it works**: the exact command is reproduced verbatim (Pattern 2 - grounded with citations), and the cross-cutting incident-response requirement was surfaced only because retrieval pulled from two different documents rather than relying on one.
 
 ---
 
@@ -59,9 +59,9 @@ Guide (updated 2025-11-14)
 
 **Expected output shape**:
 ```
-Step 1 — Extracted figures:
-- Q2 FY2026: Operating income $184.2M, Revenue $1,042.6M → margin 17.7%
-- Q2 FY2025: Operating income $156.9M, Revenue $941.3M → margin 16.7%
+Step 1 - Extracted figures:
+- Q2 FY2026: Operating income $184.2M, Revenue $1,042.6M -> margin 17.7%
+- Q2 FY2025: Operating income $156.9M, Revenue $941.3M -> margin 16.7%
 
 Answer: Operating margin was approximately 17.7% in Q2 FY2026, up from
 16.7% in Q2 FY2025 (+1.0 percentage point YoY), based on the figures above.
@@ -79,7 +79,7 @@ Answer: Operating margin was approximately 17.7% in Q2 FY2026, up from
 
 **Retrieved chunks** (illustrative):
 ```
-[Acme Corp MSA — Clause 9.3: Limitation of Liability]
+[Acme Corp MSA - Clause 9.3: Limitation of Liability]
 "Except for breaches of Section 6 (Confidentiality), each party's total
 liability under this Agreement shall not exceed the fees paid in the
 twelve (12) months preceding the claim."
@@ -93,7 +93,7 @@ Per Clause 9.3 (Limitation of Liability): liability is capped at the fees
 paid in the 12 months preceding the claim, EXCEPT for breaches of Section 6
 (Confidentiality), which are carved out from this cap.
 
-This is contract text, not legal advice — consult counsel to assess how
+This is contract text, not legal advice - consult counsel to assess how
 this cap applies to a specific claim.
 ```
 
@@ -103,7 +103,7 @@ this cap applies to a specific claim.
 
 ## Takeaways Across Examples
 
-- **Metadata filtering did real work** in every example — it wasn't just a nice-to-have, it was what made the retrieved chunks the *right* chunks.
+- **Metadata filtering did real work** in every example - it wasn't just a nice-to-have, it was what made the retrieved chunks the *right* chunks.
 - **Exact reproduction of numbers/commands/clause language** was explicitly instructed, not left to the model's default paraphrasing tendency.
 - **Citations back to source** were included in every output, enabling verification.
-- **Domain-specific structure (tables, clauses, commands) was preserved during chunking**, which is what made precise extraction possible in the first place — no prompt can recover information that was destroyed during chunking.
+- **Domain-specific structure (tables, clauses, commands) was preserved during chunking**, which is what made precise extraction possible in the first place - no prompt can recover information that was destroyed during chunking.

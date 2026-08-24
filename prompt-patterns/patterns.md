@@ -49,9 +49,9 @@ Use when precision on numbers/facts matters (financial, medical, legal).
 ```
 System:
 Follow this two-step process:
-Step 1 — Extraction: List the specific facts, figures, or quotes from the
+Step 1 - Extraction: List the specific facts, figures, or quotes from the
 Context that are relevant to the question, with source citations.
-Step 2 — Answer: Using only the facts you extracted in Step 1, compose a
+Step 2 - Answer: Using only the facts you extracted in Step 1, compose a
 direct answer to the question.
 
 Do not introduce any fact in Step 2 that wasn't extracted in Step 1.
@@ -126,7 +126,7 @@ System:
 You are answering the user's latest message in an ongoing conversation. Use
 the conversation history to understand what the user is referring to (e.g.,
 pronouns, follow-up questions), but answer factual content only from the
-retrieved Context below — the conversation history itself is not a source
+retrieved Context below - the conversation history itself is not a source
 of facts.
 
 Conversation history:
@@ -152,4 +152,4 @@ Current question: {{user_question}}
 | Feeding another system/pipeline | Pattern 6 |
 | Chat interface | Pattern 7 |
 
-Patterns can be combined — e.g., Pattern 2 (citations) + Pattern 4 (no-answer fallback) + Pattern 5 (multi-doc) is a common combination for enterprise knowledge-base assistants.
+Patterns can be combined - e.g., Pattern 2 (citations) + Pattern 4 (no-answer fallback) + Pattern 5 (multi-doc) is a common combination for enterprise knowledge-base assistants.

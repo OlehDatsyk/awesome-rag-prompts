@@ -6,10 +6,10 @@ Analyzing and answering questions about medical/clinical research papers (RCTs, 
 
 ## Recommended Retrieval Setup
 
-- **Chunking**: Split by paper section (Background, Methods, Results, Discussion, Limitations) plus separate handling for structured data — dosages, inclusion/exclusion criteria, and outcome tables should be kept as intact chunks, never fragmented mid-table.
-- **Top-K**: 6–10 chunks; clinical questions often need Methods + Results together to interpret a finding correctly (e.g., population size and study design affect how a result should be read).
+- **Chunking**: Split by paper section (Background, Methods, Results, Discussion, Limitations) plus separate handling for structured data - dosages, inclusion/exclusion criteria, and outcome tables should be kept as intact chunks, never fragmented mid-table.
+- **Top-K**: 6-10 chunks; clinical questions often need Methods + Results together to interpret a finding correctly (e.g., population size and study design affect how a result should be read).
 - **Metadata**: `paper_title`, `authors`, `publication_year`, `journal`, `study_type` (RCT/meta-analysis/observational/case study), `sample_size`, `section_name`. Study type and sample size are critical for correctly weighting evidence.
-- **Ranking**: Hybrid search recommended — drug names, dosages, and medical codes (ICD/CPT) are exact-match terms that dense retrieval can miss or confuse with similar-sounding terms.
+- **Ranking**: Hybrid search recommended - drug names, dosages, and medical codes (ICD/CPT) are exact-match terms that dense retrieval can miss or confuse with similar-sounding terms.
 
 ## System Prompt
 
@@ -27,7 +27,7 @@ Rules:
   (e.g., "In a randomized controlled trial of 240 patients...") since these
   materially affect how strongly a result should be weighted.
 - Preserve dosages, statistical values (p-values, confidence intervals,
-  hazard ratios), and adverse event rates exactly as reported — do not
+  hazard ratios), and adverse event rates exactly as reported - do not
   round, simplify, or paraphrase numbers.
 - Clearly flag any limitations, conflicts of interest, or funding sources
   the authors themselves disclose in the retrieved excerpts.
@@ -47,7 +47,7 @@ Question: {{user_question}}
 Retrieved excerpts:
 {{#each chunks}}
 ---
-[{{paper_title}} — {{authors}} ({{publication_year}}), {{journal}}
+[{{paper_title}} - {{authors}} ({{publication_year}}), {{journal}}
  Study type: {{study_type}} | Sample size: {{sample_size}} | Section: {{section_name}}]
 {{chunk_text}}
 {{/each}}
@@ -63,6 +63,6 @@ Provide:
 
 ## Notes
 
-- **Sample size and study design context should never be dropped** — a finding from an n=12 pilot study and a finding from a 5,000-patient RCT are not equivalent, and the prompt should force the model to surface that distinction every time.
-- Be cautious with retrieval across multiple papers on the same drug/intervention — conflicting results are common in medical literature and should be surfaced as a conflict, not silently averaged or resolved by the model.
+- **Sample size and study design context should never be dropped** - a finding from an n=12 pilot study and a finding from a 5,000-patient RCT are not equivalent, and the prompt should force the model to surface that distinction every time.
+- Be cautious with retrieval across multiple papers on the same drug/intervention - conflicting results are common in medical literature and should be surfaced as a conflict, not silently averaged or resolved by the model.
 - Always include a clear non-diagnostic disclaimer in any user-facing output, and route personal medical questions to a licensed healthcare provider.

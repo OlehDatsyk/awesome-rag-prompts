@@ -94,7 +94,7 @@ If you'll be browsing these files a lot, Visual Studio Code gives you a much nic
 1. Go to `https://code.visualstudio.com`.
 2. Click the **Download** button for your operating system (Windows or Mac).
 3. Run the installer and accept the defaults.
-4. Open VS Code, then **File -> Open Folder…**, and select the `awesome-rag-prompts` folder you extracted earlier.
+4. Open VS Code, then **File -> Open Folder...**, and select the `awesome-rag-prompts` folder you extracted earlier.
 5. Click any `.md` file, then click the small preview icon in the top-right corner of the editor (or right-click the file tab -> **Open Preview**) to see it rendered like GitHub does.
 
 **Recommended extension:** search the Extensions panel (the four-squares icon on the left) for "Markdown All in One" and click **Install** - it improves the preview and adds handy Markdown shortcuts. Not required, just convenient.

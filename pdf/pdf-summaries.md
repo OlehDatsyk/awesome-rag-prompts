@@ -6,8 +6,8 @@ Summarizing arbitrary PDFs (reports, whitepapers, manuals, mixed-content documen
 
 ## Recommended Retrieval Setup
 
-- **Chunking**: Structure-aware split by heading/section where available; fallback to 500–800 tokens with 15% overlap for unstructured PDFs.
-- **Top-K**: 8–15 chunks for a full-document summary; 4–6 for a targeted question.
+- **Chunking**: Structure-aware split by heading/section where available; fallback to 500-800 tokens with 15% overlap for unstructured PDFs.
+- **Top-K**: 8-15 chunks for a full-document summary; 4-6 for a targeted question.
 - **Metadata**: `document_title`, `page_number`, `section_title`, `source_file`. Preserve page numbers for citation.
 - **Ranking**: For whole-document summaries, retrieve broadly (or use all chunks if the document is short) rather than relying purely on similarity to a single query, since "summarize this" queries embed poorly.
 
@@ -41,7 +41,7 @@ Retrieved excerpts:
 ---
 
 Task: Produce a summary of this document with the following structure:
-1. One-paragraph executive summary (3–5 sentences).
+1. One-paragraph executive summary (3-5 sentences).
 2. Key points as bullet list (max 8 bullets), each with a page citation.
 3. Any notable caveats, limitations, or open questions mentioned in the document.
 
@@ -51,7 +51,7 @@ Target length: {{target_length}} (default: ~250 words).
 ## Notes
 
 - For long PDFs where not all chunks fit in context, consider a **map-reduce** summarization strategy: summarize each section independently, then summarize the summaries.
-- Watch for PDFs with poor text extraction (e.g., multi-column layouts, scanned pages) — garbled text should be flagged rather than silently summarized as if it were clean.
+- Watch for PDFs with poor text extraction (e.g., multi-column layouts, scanned pages) - garbled text should be flagged rather than silently summarized as if it were clean.
 - For PDFs with tables/figures, extract table content separately and reference it explicitly (e.g., "Table 2 on page 7 shows...") rather than letting it blend into prose chunks.
 
 ---
